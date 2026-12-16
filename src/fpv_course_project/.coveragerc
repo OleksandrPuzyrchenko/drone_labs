@@ -1,0 +1,10 @@
+[run]
+source = fpv_course_project
+omit =
+    */mapper_node.py
+    */mission_node.py
+    */__init__.py
+
+[report]
+show_missing = True
+skip_empty = True

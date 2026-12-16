@@ -1,0 +1,63 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <world name="course_project_world">
+    <!-- Flight 1 World: Gazebo Fuel labyrinth (maze_model_rs, 1.5x) without extra obstacles -->
+    <!-- Rotated +90 deg at (-2.21, -6.57): ALL 5 original R04 waypoints + start have >= 0.72 m wall clearance -->
+    <!-- Both S->P1 (15.35 m) and P1->P2 (3.63 m) navigate around interior labyrinth walls -->
+    <plugin filename="libignition-gazebo-physics-system.so"
+      name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="libignition-gazebo-user-commands-system.so"
+      name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="libignition-gazebo-scene-broadcaster-system.so"
+      name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="libignition-gazebo-imu-system.so"
+      name="ignition::gazebo::systems::Imu"/>
+    <plugin filename="libignition-gazebo-sensors-system.so"
+      name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <scene>
+      <ambient>1 1 1 1</ambient>
+      <background>0.82 0.85 0.9 1</background>
+      <sky/>
+      <shadows>true</shadows>
+    </scene>
+
+    <gravity>0 0 -9.8</gravity>
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <light name="sun" type="directional">
+      <pose>0 0 12 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <direction>-0.4 0.2 -0.9</direction>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.7 0.7 0.7 1</specular>
+      <attenuation>
+        <range>1000</range><constant>0.9</constant><linear>0.01</linear><quadratic>0.001</quadratic>
+      </attenuation>
+    </light>
+
+    <include>
+      <uri>model://runway</uri>
+      <name>runway</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://iris_with_lidar</uri>
+      <name>iris</name>
+      <pose>0 0 0.195 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://maze_fuel</uri>
+      <name>maze_model_rs</name>
+      <pose>-2.21 -6.57 0 0 0 1.5707963</pose>
+    </include>
+  </world>
+</sdf>
