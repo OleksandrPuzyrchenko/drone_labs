@@ -112,15 +112,6 @@ python3 scripts/analyze_experiments.py results/
 
 ---
 
-
-## 6. Використані джерела та запозичення
-
-- **Лабіринт (`models/maze_fuel/media/maze.dae`):** модель Gazebo Fuel [`ahmetraufoktay/models/maze_model_rs/3`](https://fuel.gazebosim.org/1.0/ahmetraufoktay/models/maze_model_rs/3), локально збережена та масштабована `1.5×`.
-- **Модель БПЛА (`models/iris_with_lidar`):** адаптація `iris_with_standoffs` з [`ArduPilot/ardupilot_gazebo`](https://github.com/ArduPilot/ardupilot_gazebo) з доданими 2D LiDAR (`gpu_lidar`) та `OdometryPublisher`.
-- **Інтерфейс до польотного контролера:** [`ardupilot_msgs` / ArduPilot ROS 2 DDS](https://ardupilot.org/dev/docs/ros2.html).
-- Алгоритм Дейкстри, побудова карти за променями LiDAR (Bresenham, log-odds) та згладжування шляху реалізовані самостійно.
-
-
 ## 6. Використані джерела та запозичення
 
 - **Лабіринт (`models/maze_fuel/media/maze.dae`):** модель Gazebo Fuel [`ahmetraufoktay/models/maze_model_rs/3`](https://fuel.gazebosim.org/1.0/ahmetraufoktay/models/maze_model_rs/3), локально збережена та масштабована `1.5×`.
